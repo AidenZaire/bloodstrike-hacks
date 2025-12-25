@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodStrike Mods - Premium Gaming Modifications</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-gamepad"></i>
+                <span>BloodStrike<span class="logo-highlight">Mods</span></span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="#" data-page="home" class="nav-link active"><i class="fas fa-store"></i> Mod Store</a>
+                <a href="#" data-page="upload" class="nav-link"><i class="fas fa-cloud-upload-alt"></i> Upload</a>
+                <a href="#" data-page="profile" class="nav-link"><i class="fas fa-user"></i> Profile</a>
+                <a href="#" data-page="management" class="nav-link admin-only"><i class="fas fa-shield-alt"></i> Management</a>
+                <a href="#" data-page="support" class="nav-link"><i class="fas fa-headset"></i> Support</a>
+            </div>
+            
+            <div class="nav-auth">
+                <button id="authBtn" class="btn-auth"><i class="fas fa-sign-in-alt"></i> Login</button>
+                <div class="user-menu hidden">
+                    <img src="" alt="Avatar" class="user-avatar" id="userAvatar">
+                    <span class="username" id="username"></span>
+                    <button class="btn-logout"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="container">
+        <!-- Home/Mod Store Page -->
+        <section id="home-page" class="page active">
+            <div class="page-header">
+                <h1><i class="fas fa-rocket"></i> Mod Store</h1>
+                <div class="header-controls">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search mods...">
+                        <button class="search-clear"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid"><i class="fas fa-th-large"></i></button>
+                        <button class="view-btn" data-view="list"><i class="fas fa-list"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label><i class="fas fa-filter"></i> Price:</label>
+                    <select id="priceFilter" class="filter-select">
+                        <option value="all">All</option>
+                        <option value="free">Free</option>
+                        <option value="paid">Paid</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-microchip"></i> System:</label>
+                    <select id="systemFilter" class="filter-select">
+                        <option value="all">All</option>
+                        <option value="32-bit">32-bit</option>
+                        <option value="64-bit">64-bit</option>
+                        <option value="both">Both</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-shield-alt"></i> Features:</label>
+                    <select id="featureFilter" class="filter-select">
+                        <option value="all">All Features</option>
+                        <option value="aimbot">Aimbot</option>
+                        <option value="wallhack">Wallhack</option>
+                        <option value="esp">ESP</option>
+                        <option value="skin">Skin Hack</option>
+                        <option value="recoil">No Recoil</option>
+                        <option value="spread">No Spread</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-calendar-alt"></i> Sort:</label>
+                    <select id="sortFilter" class="filter-select">
+                        <option value="newest">Newest</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="downloads">Most Downloads</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <h3 id="totalUsers">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-cube"></i>
+                    <div>
+                        <h3 id="totalMods">0</h3>
+                        <p>Total Mods</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-download"></i>
+                    <div>
+                        <h3 id="totalDownloads">0</h3>
+                        <p>Total Downloads</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-comments"></i>
+                    <div>
+                        <h3 id="totalComments">0</h3>
+                        <p>Total Comments</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mods Grid/List -->
+            <div id="mods-container" class="mods-grid">
+                <!-- Mod cards will be dynamically loaded here -->
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Loading mods...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Page -->
+        <section id="upload-page" class="page">
+            <div class="page-header">
+                <h1><i class="fas fa-cloud-upload-alt"></i> Upload Mod</h1>
+                <p class="subtitle">Submit your mod for approval by admins</p>
+            </div>
+
+            <div class="upload-container glass-card">
+                <form id="uploadForm" class="upload-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="modName"><i class="fas fa-heading"></i> Mod Name *</label>
+                            <input type="text" id="modName" required placeholder="Enter mod name">
+                        </div>
+                        <div class="form-group">
+                            <label for="modAuthor"><i class="fas fa-user-edit"></i> Author Name *</label>
+                            <input type="text" id="modAuthor" required placeholder="Your name or alias">
+                        </div>
+                        <div class="form-group">
+                            <label for="downloadLink"><i class="fas fa-link"></i> Download Link *</label>
+                            <input type="url" id="downloadLink" required placeholder="https://">
+                        </div>
+                        <div class="form-group">
+                            <label for="priceType"><i class="fas fa-tag"></i> Price Type *</label>
+                            <select id="priceType" required>
+                                <option value="">Select...</option>
+                                <option value="free">Free</option>
+                                <option value="paid">Paid</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="modKey"><i class="fas fa-key"></i> Mod Key/Link (Optional)</label>
+                            <input type="text" id="modKey" placeholder="Key or link to key">
+                        </div>
+                        <div class="form-group">
+                            <label for="keyDurability"><i class="fas fa-clock"></i> Key Durability *</label>
+                            <select id="keyDurability" required>
+                                <option value="">Select...</option>
+                                <option value="3">3 Days</option>
+                                <option value="7">7 Days</option>
+                                <option value="30">30 Days</option>
+                                <option value="permanent">Permanent</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="systemReq"><i class="fas fa-laptop"></i> System Requirements *</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="radio" name="systemReq" value="32-bit" required>
+                                    <span>32-bit</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="radio" name="systemReq" value="64-bit">
+                                    <span>64-bit</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="radio" name="systemReq" value="both">
+                                    <span>Both</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="authorContact"><i class="fas fa-address-book"></i> Author Contact Info *</label>
+                        <div class="contact-inputs">
+                            <input type="text" id="telegram" placeholder="Telegram @username">
+                            <input type="text" id="whatsapp" placeholder="WhatsApp number">
+                            <input type="text" id="discord" placeholder="Discord username#id">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-star"></i> Features *</label>
+                        <div class="features-grid">
+                            <label class="feature-checkbox">
+                                <input type="checkbox" name="features" value="aimbot">
+                                <span>Aimbot</span>
+                            </label>
+                            <label class="feature-checkbox">
+                                <input type="checkbox" name="features" value="wallhack">
+                                <span>Wallhack</span>
+                            </label>
+                            <label class="feature-checkbox">
+                                <input type="checkbox" name="features" value="esp">
+                                <span>ESP</span>
+                            </label>
+                            <label class="feature-checkbox">
+                                <input type="checkbox" name="features" value="skin">
+                                <span>Skin Hack</span>
+                            </label>
+                            <label class="feature-checkbox">
+                                <input type="checkbox" name="features" value="recoil">
+                                <span>No Recoil</span>
+                            </label>
+                            <label class="feature-checkbox">
+                                <input type="checkbox" name="features" value="spread">
+                                <span>No Spread</span>
+                            </label>
+                            <label class="feature-checkbox">
+                                <input type="checkbox" name="features" value="radar">
+                                <span>Radar Hack</span>
+                            </label>
+                            <label class="feature-checkbox">
+                                <input type="checkbox" name="features" value="speed">
+                                <span>Speed Hack</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description"><i class="fas fa-file-alt"></i> Description *</label>
+                        <textarea id="description" rows="5" required placeholder="Describe your mod features, instructions, etc..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i> Submit for Approval
+                        </button>
+                        <button type="reset" class="btn-secondary">
+                            <i class="fas fa-redo"></i> Reset Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Profile Page -->
+        <section id="profile-page" class="page">
+            <div class="page-header">
+                <h1><i class="fas fa-user-cog"></i> Profile Settings</h1>
+            </div>
+
+            <div class="profile-container">
+                <div class="profile-sidebar">
+                    <div class="profile-card glass-card">
+                        <div class="avatar-upload">
+                            <img src="" alt="Avatar" id="profileAvatar" class="profile-avatar">
+                            <button class="avatar-edit"><i class="fas fa-camera"></i></button>
+                        </div>
+                        <h2 id="profileUsername">Guest</h2>
+                        <p class="profile-email" id="profileEmail">Not logged in</p>
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <span class="stat-number" id="userMods">0</span>
+                                <span class="stat-label">Mods</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-number" id="userDownloads">0</span>
+                                <span class="stat-label">Downloads</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-number" id="userComments">0</span>
+                                <span class="stat-label">Comments</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-content">
+                    <div class="settings-card glass-card">
+                        <h3><i class="fas fa-user-edit"></i> Account Settings</h3>
+                        <form id="profileForm" class="settings-form">
+                            <div class="form-group">
+                                <label for="editUsername"><i class="fas fa-at"></i> Username</label>
+                                <input type="text" id="editUsername" placeholder="Enter new username">
+                            </div>
+                            <div class="form-group">
+                                <label for="editAvatar"><i class="fas fa-image"></i> Avatar URL</label>
+                                <input type="url" id="editAvatar" placeholder="https://example.com/avatar.jpg">
+                            </div>
+                            <div class="form-group">
+                                <label for="currentPassword"><i class="fas fa-lock"></i> Current Password</label>
+                                <input type="password" id="currentPassword" placeholder="Enter current password">
+                            </div>
+                            <div class="form-group">
+                                <label for="newPassword"><i class="fas fa-key"></i> New Password</label>
+                                <input type="password" id="newPassword" placeholder="Enter new password">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword"><i class="fas fa-key"></i> Confirm Password</label>
+                                <input type="password" id="confirmPassword" placeholder="Confirm new password">
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="activity-card glass-card">
+                        <h3><i class="fas fa-chart-line"></i> Recent Activity</h3>
+                        <div class="activity-list" id="userActivity">
+                            <div class="activity-item">
+                                <i class="fas fa-info-circle"></i>
+                                <p>Log in to see your activity</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Management Page (Admin Only) -->
+        <section id="management-page" class="page">
+            <div class="page-header">
+                <h1><i class="fas fa-shield-alt"></i> Admin Management</h1>
+                <p class="subtitle">Manage users, mods, and approvals</p>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="mod-approval">Mod Approval</button>
+                <button class="admin-tab" data-tab="user-management">User Management</button>
+                <button class="admin-tab" data-tab="system-logs">System Logs</button>
+            </div>
+
+            <div class="admin-content">
+                <!-- Mod Approval Tab -->
+                <div id="mod-approval" class="admin-tab-content active">
+                    <div class="approval-list" id="pendingMods">
+                        <!-- Pending mods will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- User Management Tab -->
+                <div id="user-management" class="admin-tab-content">
+                    <div class="user-search">
+                        <input type="text" placeholder="Search users..." id="userSearch">
+                        <button class="btn-secondary"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="users-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Mods</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTable">
+                                <!-- Users will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- System Logs Tab -->
+                <div id="system-logs" class="admin-tab-content">
+                    <div class="logs-controls">
+                        <button class="btn-secondary" id="refreshLogs"><i class="fas fa-sync"></i> Refresh</button>
+                        <select id="logLevel">
+                            <option value="all">All Levels</option>
+                            <option value="info">Info</option>
+                            <option value="warning">Warning</option>
+                            <option value="error">Error</option>
+                        </select>
+                    </div>
+                    <div class="logs-container">
+                        <pre id="systemLogs">Loading logs...</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support Page -->
+        <section id="support-page" class="page">
+            <div class="page-header">
+                <h1><i class="fas fa-headset"></i> Support Center</h1>
+                <p class="subtitle">Get help from our support team</p>
+            </div>
+
+            <div class="support-container">
+                <div class="support-info glass-card">
+                    <h3><i class="fas fa-info-circle"></i> How to Get Help</h3>
+                    <ul class="support-list">
+                        <li><i class="fas fa-check-circle"></i> Message our support team directly</li>
+                        <li><i class="fas fa-check-circle"></i> Report bugs or issues with mods</li>
+                        <li><i class="fas fa-check-circle"></i> Request new features or mods</li>
+                        <li><i class="fas fa-check-circle"></i> Get help with installation</li>
+                    </ul>
+                </div>
+
+                <div class="support-chat glass-card">
+                    <div class="chat-header">
+                        <h3><i class="fas fa-comments"></i> Support Messages</h3>
+                        <button class="btn-new-message" id="newMessageBtn">
+                            <i class="fas fa-plus"></i> New Message
+                        </button>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Messages will be loaded here -->
+                        <div class="empty-chat">
+                            <i class="fas fa-comment-slash"></i>
+                            <p>No messages yet. Start a conversation!</p>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="messageInput" placeholder="Type your message...">
+                        <button id="sendMessage" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Support Button -->
+    <button id="floatingSupport" class="floating-btn hidden">
+        <i class="fas fa-comment-dots"></i>
+        <span class="notification-badge"></span>
+    </button>
+
+    <!-- Mod Details Modal -->
+    <div id="modModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h2 id="modalModName">Mod Name</h2>
+                <span class="mod-status active">Active</span>
+            </div>
+            <div class="modal-body">
+                <div class="mod-info">
+                    <div class="info-group">
+                        <span class="info-label"><i class="fas fa-user"></i> Author:</span>
+                        <span id="modalAuthor">Unknown</span>
+                    </div>
+                    <div class="info-group">
+                        <span class="info-label"><i class="fas fa-tag"></i> Price:</span>
+                        <span id="modalPrice" class="price-free">Free</span>
+                    </div>
+                    <div class="info-group">
+                        <span class="info-label"><i class="fas fa-laptop"></i> System:</span>
+                        <span id="modalSystem">64-bit</span>
+                    </div>
+                    <div class="info-group">
+                        <span class="info-label"><i class="fas fa-clock"></i> Durability:</span>
+                        <span id="modalDurability">7 Days</span>
+                    </div>
+                </div>
+                <div class="mod-features">
+                    <h4><i class="fas fa-star"></i> Features</h4>
+                    <div id="modalFeatures" class="features-list"></div>
+                </div>
+                <div class="mod-description">
+                    <h4><i class="fas fa-file-alt"></i> Description</h4>
+                    <p id="modalDescription">No description available.</p>
+                </div>
+                <div class="mod-actions">
+                    <button class="btn-download btn-primary">
+                        <i class="fas fa-download"></i> Download Mod
+                    </button>
+                    <button class="btn-secondary" id="copyKeyBtn">
+                        <i class="fas fa-copy"></i> Copy Key
+                    </button>
+                </div>
+                <div class="mod-comments">
+                    <h4><i class="fas fa-comments"></i> Comments</h4>
+                    <div class="comments-list" id="commentsList"></div>
+                    <div class="comment-form">
+                        <textarea id="commentInput" placeholder="Add a comment..." rows="2"></textarea>
+                        <button id="postComment" class="btn-primary">Post Comment</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content auth-modal">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="loginEmail"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label for="signupEmail"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupUsername"><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="signupUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword"><i class="fas fa-lock"></i> Confirm Password</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <button type="submit" class="btn-primary btn-block">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- New Message Modal -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <h2><i class="fas fa-envelope"></i> New Support Message</h2>
+            <form id="newMessageForm">
+                <div class="form-group">
+                    <label for="messageSubject">Subject</label>
+                    <input type="text" id="messageSubject" required>
+                </div>
+                <div class="form-group">
+                    <label for="messageBody">Message</label>
+                    <textarea id="messageBody" rows="6" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
